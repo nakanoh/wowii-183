@@ -1,0 +1,82 @@
+schema_version: "0.4"
+
+project:
+  name: "WOWII Conjecture 183 — Complete Unconditional Proof"
+  description: >-
+    Complete, unconditional, kernel-verified Lean 4 / Mathlib (v4.36.0) proof of
+    Written on the Wall II, Conjecture 183 (E. DeLaVina, Conjectures of Graffiti.pc):
+    for every finite simple connected graph G on at least two vertices,
+    Δ(G²) + 2·rad(G²) ≤ L_s(G) + b(G).
+  license: "Apache-2.0"
+  authors:
+    - "nakanoh"
+  responsible_maintainers:
+    - "nakanoh"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C05"
+    - "05C12"
+    - "05C35"
+    - "05C69"
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc — Conjecture 183"
+    authors:
+      - "Ermelinda DeLaVina"
+    type: "web post"
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    relationship: "independently-proves"
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/WrittenOnTheWallII/GraphConjecture183.lean)"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "background"
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "adapts"
+    note: >-
+      Reuses four Lean definitions verbatim from FormalConjecturesForMathlib
+      (SimpleGraph.Ls, SimpleGraph.largestInducedBipartiteSubgraphSize,
+      SimpleGraph.b, and SimpleGraph.graphSquare) and matches the exact statement
+      of WrittenOnTheWallII.GraphConjecture183.conjecture183. All proofs in
+      Solution.lean (graph-square distance/radius reduction, Ls + γ_c = n,
+      rooted DeLaViña–Waller lemma, residual odd radius r ≥ 5, two-removal and
+      claw lemma, induced odd cycle reduction, and full structural closure of
+      the r = 3, Δ(G²) = n - 2 case) are newly formalized from scratch here.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Gemini"
+      models:
+        - "Gemini"
+
+review:
+  status: "Self-reviewed; kernel-verified with Lean 4.36.0 and Mathlib v4.36.0"
+
+verification:
+  scope: >-
+    Unconditionally proves WOWII Conjecture 183 (conjecture183) for all finite
+    simple connected graphs on >= 2 vertices, with no remaining special cases or
+    assumptions. Definitions (SimpleGraph.Ls, SimpleGraph.largestInducedBipartiteSubgraphSize,
+    SimpleGraph.b, SimpleGraph.graphSquare) are copied verbatim from
+    FormalConjecturesForMathlib.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+declarations:
+  - lean: "WrittenOnTheWallII.GraphConjecture183.conjecture183"
+    module: "Solution"
+    status: "proved"
+    note: "Full unconditional proof of Δ(G²) + 2·rad(G²) ≤ L_s(G) + b(G) for all finite connected nontrivial graphs."
+
+acknowledgements: >-
+  Lean 4 / Mathlib4 community and google-deepmind/formal-conjectures authors.
